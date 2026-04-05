@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Applications</h2>
+<form method="POST" class="row g-3 mb-3">
+    <div class="col-md-3">
+        <select name="status" class="form-select">
+            <option value="all">All Statuses</option>
+            <option value="applied">Applied</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer</option>
+            <option value="rejected">Rejected</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="text" name="company" class="form-control" placeholder="Company">
+    </div>
+    <div class="col-md-3">
+        <input type="text" name="title" class="form-control" placeholder="Job Title">
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+</form>
+<a href="/add" class="btn btn-success mb-3">+ Add New Application</a>
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th><th>Company</th><th>Status</th><th>Date</th><th>Score</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.Title }}</td>
+            <td>{{ app.Company }}</td>
+            <td>{{ app.Status }}</td>
+            <td>{{ app.Date_Applied }}</td>
+            <td>{{ app.Resume_Score }}</td>
+            <td>
+                <a href="/edit/{{ app.Application_ID }}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="/delete/{{ app.Application_ID }}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

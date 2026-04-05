@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Register</h2>
+<form method="POST" class="mb-3">
+    <input type="text" name="name" class="form-control mb-2" placeholder="Full Name" required>
+    <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
+    <input type="text" name="major" class="form-control mb-2" placeholder="Major" required>
+    <input type="text" name="year" class="form-control mb-2" placeholder="Year (e.g., 2025)" required>
+    <input type="password" name="password" class="form-control mb-2" placeholder="Password" required>
+    <button type="submit" class="btn btn-success">Register</button>
+</form>
+<p>Already have an account? <a href="/login">Login here.</a></p>
+{% endblock %}

@@ -1,0 +1,15 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Application</h2>
+<form method="POST">
+    <select name="status" class="form-select mb-3">
+        <option value="applied" {% if app.Status == 'applied' %}selected{% endif %}>Applied</option>
+        <option value="interview" {% if app.Status == 'interview' %}selected{% endif %}>Interview</option>
+        <option value="offer" {% if app.Status == 'offer' %}selected{% endif %}>Offer</option>
+        <option value="rejected" {% if app.Status == 'rejected' %}selected{% endif %}>Rejected</option>
+    </select>
+    <button type="submit" class="btn btn-success">Update</button>
+    <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

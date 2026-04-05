@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Add New Application</h2>
+<form method="POST">
+    <h5>Internship Info</h5>
+    <input type="text" name="title" class="form-control mb-2" placeholder="Job Title" required>
+    <textarea name="description" class="form-control mb-2" placeholder="Description" rows="3"></textarea>
+    <input type="date" name="deadline" class="form-control mb-2" required>
+    <input type="text" name="company" class="form-control mb-2" placeholder="Company Name" required>
+
+    <h5>Application Info</h5>
+    <select name="status" class="form-select mb-2" required>
+        <option value="applied">Applied</option>
+        <option value="interview">Interview</option>
+        <option value="offer">Offer</option>
+        <option value="rejected">Rejected</option>
+    </select>
+    <textarea name="resume" class="form-control mb-3" rows="6" placeholder="Paste your resume here..."></textarea>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+    <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
